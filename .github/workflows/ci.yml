@@ -115,7 +115,7 @@ jobs:
           CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER: x86_64-w64-mingw32-gcc
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: recyclebin-windows-x86_64
           path: target/x86_64-pc-windows-gnu/release/recyclebin.exe
