@@ -1,0 +1,38 @@
+[package]
+name = "recyclebin"
+version = "0.1.1"
+edition = "2021"
+authors = ["Hadi Cahyadi <cumulus13@gmail.com>"]
+description = "A command-line tool and library to manage the Windows Recycle Bin"
+license = "MIT"
+repository = "https://github.com/cumulus13/recyclebin-rs"
+homepage = "https://github.com/cumulus13/recyclebin-rs"
+keywords = ["recycle-bin", "windows", "cli", "trash", "shell"]
+categories = ["command-line-utilities", "os::windows-apis"]
+readme = "README.md"
+
+[[bin]]
+name = "recyclebin"
+path = "src/bin/main.rs"
+
+[lib]
+name = "recyclebin"
+path = "src/lib.rs"
+
+[dependencies]
+make_colors = "1.0.2"
+clap = { version = "4", features = ["derive", "color"] }
+thiserror = "1"
+chrono = { version = "0.4", features = ["std"] }
+clap-version-flag = "1.0.7"
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_UI_Shell",
+    "Win32_Foundation",
+] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

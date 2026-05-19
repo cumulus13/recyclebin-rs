@@ -1,0 +1,13 @@
+
+# Ignore Sublime Text project files
+*.sublime-*
+
+# Added entries (8 items)
+target/
+*.exe
+src/tmp*
+tmp*
+PLAN.md
+*.bak
+download/
+temp/
