@@ -22,7 +22,7 @@ path = "src/lib.rs"
 [dependencies]
 make_colors = "1.0.2"
 clap = { version = "4", features = ["derive", "color"] }
-thiserror = "1"
+thiserror = "2"
 chrono = { version = "0.4", features = ["std"] }
 clap-version-flag = "1.0.7"
 [target.'cfg(windows)'.dependencies]
